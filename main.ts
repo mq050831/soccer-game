@@ -2,7 +2,7 @@
 // Copies game/ and screenshots/ to /output (or $MAKEFUN_OUTPUT_DIR) and
 // writes /output/dossier.json with buildDossier from vendor/makefun-game.ts.
 // No network at build time or at runtime; the game is plain static files.
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -21,11 +21,32 @@ function copyTree(name: string): void {
   cpSync(src, join(outDir, name), { recursive: true });
 }
 
-rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
+// Clear only the contents of the output directory. Never delete /output
+// itself: in the grading container it is a pre-created directory the
+// program may write inside but not remove (and / is read-only, so it
+// could not be recreated).
+for (const entry of readdirSync(outDir)) {
+  rmSync(join(outDir, entry), { recursive: true, force: true });
+}
 
 copyTree('game');
 copyTree('screenshots');
+
+// The grader requires everything left in /output to be world-readable:
+// files 0644, directories 0755, regardless of the local umask.
+function fixModes(dir: string): void {
+  for (const entry of readdirSync(dir)) {
+    const p = join(dir, entry);
+    if (statSync(p).isDirectory()) {
+      chmodSync(p, 0o755);
+      fixModes(p);
+    } else {
+      chmodSync(p, 0o644);
+    }
+  }
+}
+fixModes(outDir);
 
 const dossier = buildDossier(outDir, {
   text_max_bytes: 163840,
@@ -48,5 +69,6 @@ writeFileSync(
   join(outDir, 'refusals.json'),
   JSON.stringify({ program: 'main.ts', refusals }, null, 2) + '\n',
 );
+fixModes(outDir);
 
 console.log(`wrote ${outDir}/dossier.json (${dossier.length} bytes)`);
