@@ -1,8 +1,8 @@
 # Harbor Lights FC
 
-[![make.fun](https://img.shields.io/badge/make.fun-bounty-17b8a6)](https://make.fun/bounty/best-soccer-game-20261207-1600)
-[![rank](https://img.shields.io/badge/rank-unranked-lightgrey)](https://github.com/mq050831/soccer-game)
-[![reward](https://img.shields.io/badge/reward-%24100-ffd23f)](https://make.fun/bounty/best-soccer-game-20261207-1600)
+[![make.fun · best-soccer-game-20261207-1600](https://make.fun/badge/best-soccer-game-20261207-1600.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+[![rank](https://make.fun/badge/best-soccer-game-20261207-1600/mq050831/soccer-game/rank.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+[![reward](https://make.fun/badge/best-soccer-game-20261207-1600/mq050831/soccer-game/reward.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
 
 A 5-a-side top-down soccer game built for the [make.fun $100 best soccer game bounty](https://make.fun/bounty/best-soccer-game-20261207-1600).
 
